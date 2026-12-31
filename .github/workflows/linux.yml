@@ -13,7 +13,7 @@ jobs:
   build-and-test:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
       - name: Install Qt6, libmpv, and packaging dependencies
@@ -26,7 +26,7 @@ jobs:
         run: |
           cmake -S linux/plasma/plugin -B build-qml -G Ninja -DCMAKE_BUILD_TYPE=Release
           cmake --build build-qml
-      - uses: dtolnay/rust-toolchain@stable
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
         with:
           components: clippy
       - name: Clippy lint check (Linux workspace)
@@ -43,7 +43,7 @@ jobs:
         run: |
           BIN_DIR="$PWD/linux/target/release" QML_DIR="$PWD/build-qml/qml/com/hasib/litewallpaper" bash linux/packaging/build-tarball.sh
           BIN_DIR="$PWD/linux/target/release" QML_DIR="$PWD/build-qml/qml/com/hasib/litewallpaper" bash linux/packaging/build-deb.sh
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
           name: linux-kde-packages
